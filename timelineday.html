@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Event Timeline</title>
+
+</head>
+<body>
+
+<h1>🚀 EVENT TIMELINE 🚀</h1>
+
+<div class="timeline" id="timeline">
+  <div class="line"></div>
+
+
+  <img id="rocket" class="rocket"
+       src="https://em-content.zobj.net/source/microsoft-teams/363/rocket_1f680.png"
+       alt="Rocket">
+
+  
+  <div class="entry" id="entry1">
+    <div class="card photo">
+      <img src="https://picsum.photos/400/250?random=1" alt="">
+    </div>
+    <div class="card day">DAY 2</div>
+  </div>
+
+  
+  <div class="entry" id="entry2">
+    <div class="card photo">
+      <img src="https://picsum.photos/400/250?random=2" alt="">
+    </div>
+    <div class="card day">DAY 3</div>
+  </div>
+
+  
+  <div class="entry" id="entry3">
+    <div class="card photo">
+      <img src="https://picsum.photos/400/250?random=3" alt="">
+    </div>
+    <div class="card day">DAY 1</div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const rocket = document.getElementById('rocket');
+  const timeline = document.getElementById('timeline');
+  const entries = document.querySelectorAll('.entry');
+
+  let timelineTop = 0, timelineHeight = 0;
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+
+  function recalc(){
+    const rect = timeline.getBoundingClientRect();
+    timelineTop = rect.top + window.scrollY;
+    timelineHeight = timeline.offsetHeight;
+  }
+
+  function update(){
+    const scrollY = window.scrollY;
+    const start = timelineTop - window.innerHeight * 0.3;
+    const end = timelineTop + timelineHeight - window.innerHeight * 0.7;
+    const progress = clamp((scrollY - start)/(end - start),0,1);
+    const rocketMin = 100, rocketMax = window.innerHeight - 180;
+    rocket.style.top = (rocketMin + progress*(rocketMax - rocketMin)) + 'px';
+
+    
+    const rRect = rocket.getBoundingClientRect();
+    const rocketCenter = rRect.top + rRect.height/2;
+    entries.forEach(entry=>{
+      const eRect = entry.getBoundingClientRect();
+      const eCenter = eRect.top + eRect.height/2;
+      entry.classList.toggle('active', Math.abs(eCenter - rocketCenter) < 180);
+    });
+  }
+
+  recalc();
+  update();
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', ()=>{recalc();update();});
+});
+</script>
+</body>
+</html>

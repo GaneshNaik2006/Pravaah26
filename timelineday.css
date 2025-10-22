@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+  
+  background-image: url(Screenshot\ 2025-10-16\ 021633.png);
+  background-size: cover;      
+  background-position: center; 
+  background-repeat: no-repeat;
+  height: 100%;               
+  margin: 0;                   
+}
+
+
+  h1 {
+    text-align: center;
+    margin-top: 40px;
+    letter-spacing: 4px;
+  }
+
+
+  .timeline {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 60px auto;
+    height: 800px; 
+  }
+
+  .line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(to bottom, #b9ffff, #0ff, #011);
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.2);
+  }
+
+  
+  
+  .entry {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+ .entry:nth-of-type(odd) { flex-direction: row; }
+  .entry:nth-of-type(even) { flex-direction: row; }
+
+
+  
+  
+  .card {
+    width: 220px;
+    height: 160px;
+    border-radius: 14px;
+    overflow: hidden;
+   
+    transform: translateY(15px) scale(0.95);
+    transition: all 0.4s ease-out;
+    pointer-events: auto;
+    position:relative;
+    z-index: 10;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  }
+
+  .entry.active .card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .photo img {
+    width: 100%;
+    position: relative;
+    z-index: 12;
+
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .day {
+    background: #1ecbe1;
+    color: #032e35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  .entry:nth-of-type(1) { top: 200px; }
+  .entry:nth-of-type(2) { top: 300px; }
+  .entry:nth-of-type(3) { top: 600px; }
+
+  @media (max-width: 768px) {
+    .entry { flex-direction: column; width: 90%; gap: 10px; }
+  }
